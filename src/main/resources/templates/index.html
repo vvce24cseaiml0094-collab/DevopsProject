@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #102a43, #176b87);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #12344d;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #176b87;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #176b87;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #102a43;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            border-left: 5px solid #176b87;
+        }
+
+        .result h2 {
+            color: #12344d;
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 13px 0;
+            color: #334155;
+        }
+
+        .total {
+            border-top: 1px solid #cbd5e1;
+            padding-top: 15px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #087443;
+        }
+
+        .error {
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 10px;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚡ Electricity Bill Calculator</h1>
+    <p class="subtitle">Calculate your electricity bill instantly</p>
+
+    <form action="/calculate" method="post">
+
+        <label for="name">Consumer Name</label>
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+        <label for="units">Units Consumed</label>
+        <input type="number"
+               id="units"
+               name="units"
+               min="0"
+               placeholder="Enter electricity units"
+               required>
+
+        <button type="submit">Calculate Bill</button>
+
+    </form>
+
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+
+    <div class="result" th:if="${totalBill != null}">
+
+        <h2>Electricity Bill Details</h2>
+
+        <div class="row">
+            <span>Consumer Name</span>
+            <strong th:text="${consumerName}"></strong>
+        </div>
+
+        <div class="row">
+            <span>Units Consumed</span>
+            <strong th:text="${units}"></strong>
+        </div>
+
+        <div class="row">
+            <span>Energy Charge</span>
+            <strong>₹<span th:text="${energyCharge}"></span></strong>
+        </div>
+
+        <div class="row">
+            <span>Fixed Charge</span>
+            <strong>₹<span th:text="${fixedCharge}"></span></strong>
+        </div>
+
+        <div class="row total">
+            <span>Total Bill</span>
+            <span>₹<span th:text="${totalBill}"></span></span>
+        </div>
+
+    </div>
+
+    <footer>
+        Electricity Bill Calculator | DevOps Project
+    </footer>
+
+</div>
+
+</body>
+</html>
